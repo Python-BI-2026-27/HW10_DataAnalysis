@@ -40,13 +40,12 @@ HW10_DataAnalysis/
 * Converted binary `.bigWig` files (`SmallRNAseq_desease` and `SmallRNAseq_health`) into plain-text `.bedGraph` format using UCSC `bigWigToBedGraph`.
 
 ```bash
-# Download UCSC bigWigToBedGraph utility (macOS ARM64)
-rsync -aP rsync://hgdownload.soe.ucsc.edu/genome/admin/exe/macOSX.arm64/bigWigToBedGraph ./
-chmod +x bigWigToBedGraph
+# Download UCSC bigWigToBedGraph utility
+conda install -y -c bioconda ucsc-bigwigtobedgraph
 
 # Convert binary BigWig files to plain-text bedGraph format
-./bigWigToBedGraph data/SmallRNAseq_desease.bigWig data/SmallRNAseq_desease.bedGraph
-./bigWigToBedGraph data/SmallRNAseq_health.bigWig data/SmallRNAseq_health.bedGraph
+bigWigToBedGraph data/SmallRNAseq_desease.bigWig data/SmallRNAseq_desease.bedGraph
+bigWigToBedGraph data/SmallRNAseq_health.bigWig data/SmallRNAseq_health.bedGraph
 ```
 
 
